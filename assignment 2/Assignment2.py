@@ -50,9 +50,7 @@ k = secrets.randbelow(p-1) + 1
 if GCD(k, p-1) != 1:
     k = Rand_value(p)
 
-f = open("r.txt")
+f = open("r.txt", encoding="utf-16")
 r = f.read()
 f.close()
-r = r.replace("\n" ,"")
-
-print(y, end="")
+print(r)
