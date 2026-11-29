@@ -26,6 +26,13 @@ def GCD(k, p):
         k, p = p, k % p
     return k
 
+def Rand_value(p):
+    k = secrets.randbelow(p-1) + 1
+    gcd = GCD(k, p-1)
+    if gcd != 1:
+        k = Rand_value(p)
+    return k
+
 # --------------------------------------------------------
 str_p = "b59dd795 68817b4b 9f678982 2d22594f 376e6a9a bc024184 6de426e5 dd8f6edd ef00b465 f38f509b 2b183510 64704fe7 5f012fa3 46c5e2c4 42d7c99e ac79b2bc 8a202c98 327b9681 6cb80426 98ed3734 643c4c05 164e739c b72fba24 f6156b6f 47a7300e f778c378 ea301e11 41a6b25d 48f19242 68c62ee8 dd313474 5cdf7323"
 
@@ -36,3 +43,12 @@ p = int(str_p.replace(" ", ""), 16)
 g = int(str_g.replace(" ", ""), 16)
 
 x = Secret_key(p)
+
+k = secrets.randbelow(p-1) + 1
+if GCD(k, p-1) != 1:
+    k = Rand_value(p)
+
+
+r = pow(g, k, p)
+
+print(r)
