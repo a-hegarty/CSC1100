@@ -44,11 +44,15 @@ g = int(str_g.replace(" ", ""), 16)
 
 x = Secret_key(p)
 
+y = Public_key(g, x, p)
+
 k = secrets.randbelow(p-1) + 1
 if GCD(k, p-1) != 1:
     k = Rand_value(p)
 
+f = open("r.txt")
+r = f.read()
+f.close()
+r = r.replace("\n" ,"")
 
-r = pow(g, k, p)
-
-print(r)
+print(y, end="")
