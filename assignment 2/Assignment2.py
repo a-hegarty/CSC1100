@@ -9,7 +9,7 @@ def Hash_func(b):
     data = hashlib.sha256() 
     for _ in b:
         data.update(b)
-    return data.hexdigest()
+    return data.digest()
 
 # function returns the greatest common divisor between two numbers
 def GCD(k, p):
@@ -39,7 +39,7 @@ def Rand_value(p):
 
 # Main Encruption function
 def Encryption(message, r, k, x, p,):
-    hash_mess = int(Hash_func(message), 16)
+    hash_mess = int.from_bytes(Hash_func(message), "big")
     x_times_r = x * r
     encrypt = (hash_mess - x_times_r) * Mult_inverse(k, p)
     return encrypt
@@ -60,7 +60,6 @@ def Calc_R(g, k, p):
 
 # function generates signature s, returns r, s
 def Generate_Signature(g, p, x, m):
-    m = m.encode()
     k = Rand_value(p)
     r = Calc_R(g, k, p)
     s = Encryption(m, r, k, x, p)
@@ -84,12 +83,14 @@ g = int(str_g.replace(" ", ""), 16)
 x = secrets.randbelow(p - 1) + 1
 
 y = pow(g, x, p)
+with open("y.txt", "w") as f:
+    f.write(str(y))
 
-f = open(sys.argv[1], "r")
+f = open(sys.argv[1], "rb")
 message = f.read()
 f.close()
 
 r, s = Generate_Signature(g, p, x, message)
-with open(sys.argv[1], "a") as f:
-    f.write(r, s)
+#with open(sys.argv[1], "a") as f:
+#    f.write(r, s)
 
