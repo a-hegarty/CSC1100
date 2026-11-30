@@ -4,10 +4,9 @@ import secrets
 from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.backends import default_backend
 
-def Hash_func(b, n):
-
+def Hash_func(b):
     data = hashlib.sha256() 
-    for _ in range(n):
+    for _ in b:
         data.update(b)
     return data.digest()
 
@@ -20,7 +19,6 @@ def Public_key(g, x, p):
    return y
 
 def GCD(k, p):
-    p = p-1
     k, p = abs(k), abs(p)
     while p != 0:
         k, p = p, k % p
@@ -32,6 +30,13 @@ def Rand_value(p):
     if gcd != 1:
         k = Rand_value(p)
     return k
+
+def Encryption(message, r, k, x, p,):
+    hash_mess = Hash_func(message)
+    return hash_mess
+
+def Mult_inverse(k, p):
+    return 0
 
 # --------------------------------------------------------
 str_p = "b59dd795 68817b4b 9f678982 2d22594f 376e6a9a bc024184 6de426e5 dd8f6edd ef00b465 f38f509b 2b183510 64704fe7 5f012fa3 46c5e2c4 42d7c99e ac79b2bc 8a202c98 327b9681 6cb80426 98ed3734 643c4c05 164e739c b72fba24 f6156b6f 47a7300e f778c378 ea301e11 41a6b25d 48f19242 68c62ee8 dd313474 5cdf7323"
@@ -50,7 +55,7 @@ k = secrets.randbelow(p-1) + 1
 if GCD(k, p-1) != 1:
     k = Rand_value(p)
 
-f = open("r.txt", encoding="utf-16")
-r = f.read()
-f.close()
-print(r)
+r = pow(g, k, p)
+with open("r.txt", "w") as f:
+    f.write(str(r))
+
