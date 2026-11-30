@@ -24,6 +24,14 @@ def GCD(k, p):
         k, p = p, k % p
     return k
 
+def GCD_extended(a, b):
+    if a == 0:
+        return b, 0, 1
+    gcd, x1, y1 = GCD_extended( b%a, a)
+    x = y1 - (b // a) * x1
+    y = x1
+    return gcd, x, y
+
 def Rand_value(p):
     k = secrets.randbelow(p-1) + 1
     gcd = GCD(k, p-1)
@@ -33,10 +41,14 @@ def Rand_value(p):
 
 def Encryption(message, r, k, x, p,):
     hash_mess = Hash_func(message)
+    (hash_mess - (x * r)) * Mult_inverse(k, p)
     return hash_mess
 
 def Mult_inverse(k, p):
-    return 0
+    gcd, x, _ = GCD_extended(k, p)
+    if gcd != 1:
+        raise ValueError("Cannot Proceed: inverse does not exist")
+    return x % p
 
 # --------------------------------------------------------
 str_p = "b59dd795 68817b4b 9f678982 2d22594f 376e6a9a bc024184 6de426e5 dd8f6edd ef00b465 f38f509b 2b183510 64704fe7 5f012fa3 46c5e2c4 42d7c99e ac79b2bc 8a202c98 327b9681 6cb80426 98ed3734 643c4c05 164e739c b72fba24 f6156b6f 47a7300e f778c378 ea301e11 41a6b25d 48f19242 68c62ee8 dd313474 5cdf7323"
