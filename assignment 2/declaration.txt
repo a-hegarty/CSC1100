@@ -1,0 +1,5 @@
+I, Aoibhe Hegarty, Student Number 23XXXXXX, declare that all work provided is entirely my own, with the exception of:
+    GCD_Expanded function
+    Mult_inverse function
+both of which can be attributed to this source: https://codemia.io/knowledge-hub/path/modular_multiplicative_inverse_function_in_python
+None of the work provided was created using Generative Artificial Intelligence of any kind. 
